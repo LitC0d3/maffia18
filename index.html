@@ -9,7 +9,17 @@
   <meta property="og:title" content="Maffia18 BarberShop">
   <meta property="og:description" content="El estilo es un reflejo de tu actitud y personalidad. Reserva tu turno.">
   <meta property="og:image" content="img/opt/equipo.jpg">
-  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="icon" href="img/opt/logo-180.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/opt/logo-180.png">
+  <link rel="preload" href="img/opt/logo-400.png" as="image">
+  <script>
+    document.documentElement.classList.add('js', 'cargando');
+    // Seguro: si algo falla, la precarga nunca bloquea la página más de 9 s
+    setTimeout(function () {
+      var d = document.documentElement, p = document.getElementById('precarga');
+      d.classList.remove('cargando'); if (p) p.classList.add('fuera');
+    }, 9000);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -17,6 +27,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Precarga: el logo se llena de oro mientras carga la página -->
+  <div class="precarga" id="precarga" role="progressbar" aria-label="Cargando Maffia18" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="precarga__logo">
+      <img class="precarga__base" src="img/opt/logo-400.png" alt="" width="400" height="235">
+      <img class="precarga__oro" id="precarga-oro" src="img/opt/logo-400.png" alt="" width="400" height="235">
+    </div>
+    <div class="precarga__barra"><span id="precarga-barra"></span></div>
+    <p class="precarga__pct"><span id="precarga-pct">0</span>%</p>
+  </div>
+
   <a class="saltar" href="#reservar">Saltar a reservar</a>
 
   <!-- Franja superior -->
@@ -28,13 +48,13 @@
         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
       </div>
       <div class="franja__slider">
-        <button class="franja__flecha" id="franja-prev" aria-label="Aviso anterior"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="franja__flecha" id="franja-prev" aria-label="Aviso anterior"><i class="fas fa-chevron-left"></i></button>
         <p class="franja__avisos" aria-live="off">
           <span class="activo">Reserva ahora y salva tu barba</span>
           <span>Experiencia garantizada desde el primer corte</span>
           <span>¡Ofertas especiales esta semana!</span>
         </p>
-        <button class="franja__flecha" id="franja-next" aria-label="Aviso siguiente"><i class="fas fa-chevron-right"></i></button>
+        <button type="button" class="franja__flecha" id="franja-next" aria-label="Aviso siguiente"><i class="fas fa-chevron-right"></i></button>
       </div>
     </div>
   </div>
@@ -42,7 +62,7 @@
   <header class="cabecera" id="cabecera">
     <div class="cabecera__in">
       <a href="#inicio" class="cabecera__logo" aria-label="Maffia18, ir al inicio">
-        <img src="img/logo.png" alt="Maffia18 Barber Shop" width="833" height="492">
+        <img src="img/opt/logo-400.png" alt="Maffia18 Barber Shop" width="400" height="235">
       </a>
       <nav class="nav" id="nav" aria-label="Principal">
         <a href="#servicios">Precios</a>
@@ -51,7 +71,7 @@
         <a href="#local">Local</a>
         <a href="#reservar" class="btn btn--oro nav__cta">Reservar turno</a>
       </nav>
-      <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <button type="button" class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
         <span></span><span></span>
       </button>
     </div>
@@ -196,7 +216,7 @@
         <aside class="ticket" id="ticket" aria-label="Resumen de tu turno">
           <div class="tubo" aria-hidden="true"></div>
           <div class="ticket__cab">
-            <img src="img/logo.png" alt="" width="833" height="492">
+            <img src="img/opt/logo-400.png" alt="" width="400" height="235">
             <span>Turno</span>
           </div>
           <dl class="ticket__datos">
@@ -210,11 +230,6 @@
           <p class="ticket__pie">Pagas en el local. Si no puedes venir, avísanos por WhatsApp.</p>
         </aside>
 
-        <!-- Barra fija móvil -->
-        <div class="barra-movil" id="barra-movil" aria-hidden="true">
-          <div><strong id="b-total">S/0</strong><span id="b-resumen">Elige un servicio</span></div>
-          <a href="#ticket" class="btn btn--oro">Ver turno</a>
-        </div>
       </form>
 
       <!-- Confirmación -->
@@ -260,7 +275,7 @@
   </main>
 
   <footer class="pie">
-    <img src="img/logo.png" alt="Maffia18 Barber Shop" class="pie__logo" width="833" height="492" loading="lazy">
+    <img src="img/opt/logo-400.png" alt="Maffia18 Barber Shop" class="pie__logo" width="400" height="235" loading="lazy">
     <div class="pie__redes">
       <a href="https://www.instagram.com/maffia18_/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
       <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
@@ -272,6 +287,12 @@
   <div class="aviso" id="aviso" role="status" aria-live="polite" hidden>
     <span id="aviso-texto"></span>
     <a href="#reservar">Ver turno</a>
+  </div>
+
+  <!-- Barra fija móvil (sólo dentro de la reserva) -->
+  <div class="barra-movil" id="barra-movil" aria-hidden="true">
+    <div><strong id="b-total">S/0</strong><span id="b-resumen">Elige un servicio</span></div>
+    <a href="#ticket" class="btn btn--oro" tabindex="-1">Ver turno</a>
   </div>
 
   <a href="https://wa.me/51993677504" class="wsp" id="wsp" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>

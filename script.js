@@ -61,6 +61,70 @@ const fechaLarga = d => `${DIAS_LARGO[d.getDay()]} ${d.getDate()} de ${MESES_LAR
 const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ==========================================================
+   Precarga: el logo se llena de oro según lo que ya cargó
+   ========================================================== */
+(function precarga() {
+  const el = $('#precarga'), raiz = document.documentElement;
+  if (!el) { raiz.classList.remove('cargando'); return; }
+  const barra = $('#precarga-barra'), pct = $('#precarga-pct');
+  const t0 = performance.now();
+  const MIN = reducido ? 300 : 1100;   // que el logo alcance a verse
+  const MAX = 7000;                     // nunca bloquear más que esto
+
+  // Lo que hay que esperar: imágenes que no son lazy + fuentes
+  const imgs = $$('img').filter(i => i.loading !== 'lazy' && !el.contains(i));
+  const total = imgs.length + 1;
+  let hechos = 0, listo = false, mostrado = 0, cerrado = false;
+  const uno = () => { hechos++; };
+  imgs.forEach(i => {
+    if (i.complete) uno();
+    else { i.addEventListener('load', uno, { once: true }); i.addEventListener('error', uno, { once: true }); }
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(uno, uno);
+
+  const terminar = () => { listo = true; };
+  if (document.readyState === 'complete') terminar(); else addEventListener('load', terminar, { once: true });
+  setTimeout(terminar, MAX);
+
+  const pintar = v => {
+    el.style.setProperty('--p', v.toFixed(2) + '%');
+    barra.style.setProperty('--k', (v / 100).toFixed(4));
+    const n = Math.round(v);
+    pct.textContent = n;
+    el.setAttribute('aria-valuenow', n);
+  };
+
+  const cerrar = () => {
+    if (cerrado) return;
+    cerrado = true;
+    pintar(100);
+    el.classList.add('lleno');
+    setTimeout(() => {
+      el.classList.add('fuera');
+      raiz.classList.remove('cargando');
+      // Si se entró con un #ancla, ir ahí ahora que se puede hacer scroll
+      if (location.hash.length > 1) {
+        const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (destino) destino.scrollIntoView();
+      }
+      setTimeout(() => el.remove(), 700);
+    }, reducido ? 120 : 480);
+  };
+
+  const paso = now => {
+    const real = listo ? 100 : (hechos / total) * 92;
+    const tope = Math.min(100, ((now - t0) / MIN) * 100);   // no terminar antes de MIN
+    const meta = Math.min(real, tope);
+    mostrado += (meta - mostrado) * 0.14;
+    if (meta - mostrado < 0.4) mostrado = meta;
+    pintar(mostrado);
+    if (listo && mostrado >= 99.5) cerrar();
+    else requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+})();
+
+/* ==========================================================
    Franja de avisos, cabecera, menú, año
    ========================================================== */
 // Slider de avisos: cambia solo cada SLIDER_MS y también con las flechas
@@ -100,9 +164,11 @@ menu.addEventListener('click', () => {
   nav.classList.toggle('abierto', !abierto);
   document.body.style.overflow = abierto ? '' : 'hidden';
 });
-$$('a', nav).forEach(a => a.addEventListener('click', () => {
-  if (menu.getAttribute('aria-expanded') === 'true') menu.click();
-}));
+const menuAbierto = () => menu.getAttribute('aria-expanded') === 'true';
+$$('a', nav).forEach(a => a.addEventListener('click', () => { if (menuAbierto()) menu.click(); }));
+addEventListener('keydown', e => { if (e.key === 'Escape' && menuAbierto()) { menu.click(); menu.focus(); } });
+// Si se gira el celular o se agranda la ventana con el menú abierto, cerrarlo
+matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches && menuAbierto()) menu.click(); });
 
 $('#anio').textContent = ahoraLima().getFullYear();
 
@@ -127,7 +193,7 @@ $('#equipo-grid').innerHTML = BARBEROS.map(b => `
   <article class="barbero revela">
     ${b.foto
       ? `<img class="barbero__foto" src="${b.foto}" alt="${esc(b.nombre)}" loading="lazy">`
-      : `<div class="barbero__vacio"><span class="tubo barbero__luz" aria-hidden="true"></span><img src="img/logo.png" alt="Logo de Maffia18 (foto del barbero próximamente)"></div>`}
+      : `<div class="barbero__vacio"><span class="tubo barbero__luz" aria-hidden="true"></span><img src="img/opt/logo-400.png" alt="Logo de Maffia18 (foto del barbero próximamente)"></div>`}
     <div class="barbero__info">
       <div>
         <h3 class="barbero__nombre">${esc(b.nombre)}</h3>
@@ -159,7 +225,7 @@ $('#op-barberos').innerHTML = `
   <label class="opcion opcion--barbero">
     <input type="radio" name="barbero" value="${b.id}">
     <span class="opcion__caja">
-      ${b.foto ? `<img class="opcion__foto" src="${b.foto}" alt="" loading="lazy">` : `<span class="opcion__icono opcion__icono--logo"><img src="img/logo.png" alt=""></span>`}
+      ${b.foto ? `<img class="opcion__foto" src="${b.foto}" alt="" loading="lazy">` : `<span class="opcion__icono opcion__icono--logo"><img src="img/opt/logo-400.png" alt=""></span>`}
       <span class="opcion__nombre">${esc(b.nombre)}</span>
     </span>
   </label>`).join('');
@@ -415,6 +481,7 @@ form.addEventListener('submit', e => {
   $('#conf-whatsapp').href = url;
   $('#conf-calendario').href = cal;
   form.hidden = true;
+  actualizarBarra();
   $('#cita-guardada').hidden = true;
   const conf = $('#confirmacion');
   conf.hidden = false;
@@ -425,6 +492,7 @@ form.addEventListener('submit', e => {
 $('#conf-nueva').addEventListener('click', () => {
   $('#confirmacion').hidden = true;
   form.hidden = false;
+  actualizarBarra();
   estadoReserva.hora = null;
   pintarDias(); pintarHoras(); pintarTicket();
   $('#reservar').scrollIntoView({ behavior: 'smooth' });
@@ -463,6 +531,17 @@ mostrarCitaGuardada();
 const wsp = $('#wsp');
 new IntersectionObserver(([en]) => wsp.classList.toggle('oculto', en.isIntersecting), { threshold: 0.05 })
   .observe($('#reservar'));
+
+/* Barra fija móvil: sólo mientras se llenan los pasos y el ticket no está a la vista */
+const barraMovil = $('#barra-movil');
+let pasosEnVista = false, ticketEnVista = false;
+function actualizarBarra() {
+  barraMovil.classList.toggle('visible', pasosEnVista && !ticketEnVista && !form.hidden);
+}
+new IntersectionObserver(([en]) => { pasosEnVista = en.isIntersecting; actualizarBarra(); })
+  .observe($('.reserva__pasos'));
+new IntersectionObserver(([en]) => { ticketEnVista = en.isIntersecting; actualizarBarra(); })
+  .observe($('#ticket'));
 
 /* Videos: sólo se reproducen cuando están en pantalla */
 const ioVideo = new IntersectionObserver(entries => entries.forEach(en => {
