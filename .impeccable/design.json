@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T04:58:21+00:00",
+  "title": "Design System: Maffia18 BarberShop",
+  "extensions": {
+    "colorMeta": {
+      "muro": {
+        "role": "neutral",
+        "displayName": "Wall",
+        "canonical": "#0a0b0f",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#606166",
+          "#818287",
+          "#a4a5a9",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "muro-2": {
+        "role": "neutral",
+        "displayName": "Wall, Second Coat",
+        "canonical": "#12141b",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404247",
+          "#5f6169",
+          "#7f828a",
+          "#a3a5ab",
+          "#c8c9cd",
+          "#eeeef0"
+        ]
+      },
+      "muro-3": {
+        "role": "neutral",
+        "displayName": "Wall, Third Coat",
+        "canonical": "#1a1d26",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242529",
+          "#3f4248",
+          "#5e616b",
+          "#7e828c",
+          "#a2a5ad",
+          "#c7c9ce",
+          "#edeef1"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(233, 237, 248, 0.12)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404248",
+          "#5e6169",
+          "#7f828b",
+          "#a2a5ac",
+          "#c7c9ce",
+          "#edeef0"
+        ]
+      },
+      "linea-fuerte": {
+        "role": "neutral",
+        "displayName": "Hairline, Strong",
+        "canonical": "rgba(233, 237, 248, 0.24)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404248",
+          "#5e6169",
+          "#7f828b",
+          "#a2a5ac",
+          "#c7c9ce",
+          "#edeef0"
+        ]
+      },
+      "tubo": {
+        "role": "neutral",
+        "displayName": "Tube White",
+        "canonical": "#f1f5ff",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404247",
+          "#5e6169",
+          "#7f828a",
+          "#a2a5ab",
+          "#c7c9cd",
+          "#eeeef0"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#e9ebf2",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#5f6166",
+          "#808288",
+          "#a4a5a9",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "texto-2": {
+        "role": "neutral",
+        "displayName": "Text, Dim",
+        "canonical": "#a9aebb",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3f4249",
+          "#5d616b",
+          "#7e828d",
+          "#a2a5ad",
+          "#c7c9cf",
+          "#edeef1"
+        ]
+      },
+      "oro": {
+        "role": "primary",
+        "displayName": "Gold Foil",
+        "canonical": "#e0b54c",
+        "tonalRamp": [
+          "#100a01",
+          "#312300",
+          "#563e00",
+          "#7e5b00",
+          "#a17d1b",
+          "#bda264",
+          "#d9c7a0",
+          "#f6eedb"
+        ]
+      },
+      "oro-claro": {
+        "role": "primary",
+        "displayName": "Lit Gold",
+        "canonical": "#f3d27a",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2e2404",
+          "#523f04",
+          "#785d00",
+          "#9a7f32",
+          "#b8a36e",
+          "#d6c8a6",
+          "#f4eede"
+        ]
+      },
+      "letrero": {
+        "role": "secondary",
+        "displayName": "Sign Board Brown",
+        "canonical": "#1a120b",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282421",
+          "#47413b",
+          "#685f58",
+          "#8a8078",
+          "#aba39d",
+          "#cdc8c4",
+          "#f0eeec"
+        ]
+      },
+      "letrero-2": {
+        "role": "secondary",
+        "displayName": "Board Brown, Pressed",
+        "canonical": "#24190f",
+        "tonalRamp": [
+          "#0d0b09",
+          "#292420",
+          "#494039",
+          "#6b5f54",
+          "#8c8075",
+          "#ada39b",
+          "#cec8c2",
+          "#f1eeeb"
+        ]
+      },
+      "texto-letrero": {
+        "role": "secondary",
+        "displayName": "Board Text",
+        "canonical": "#c4b398",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2a241b",
+          "#4a4132",
+          "#6d5f49",
+          "#8e806a",
+          "#aea392",
+          "#cfc8bc",
+          "#f1eee8"
+        ]
+      },
+      "acero": {
+        "role": "tertiary",
+        "displayName": "Shutter Steel",
+        "canonical": "#24456f",
+        "tonalRamp": [
+          "#070b12",
+          "#192636",
+          "#2e435e",
+          "#45638a",
+          "#6584ae",
+          "#8fa7c7",
+          "#bacbe0",
+          "#e7effa"
+        ]
+      },
+      "piso": {
+        "role": "tertiary",
+        "displayName": "Floor-Line Yellow",
+        "canonical": "#f0c419",
+        "tonalRamp": [
+          "#100a00",
+          "#322300",
+          "#573e00",
+          "#7f5b00",
+          "#a27d00",
+          "#bea34d",
+          "#dac894",
+          "#f6eed6"
+        ],
+        "note": "Defined in :root, reserved for small markers; unused in the current build."
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error Coral",
+        "canonical": "#ff8a7a",
+        "tonalRamp": [
+          "#160605",
+          "#3e1713",
+          "#6c2a23",
+          "#9d3f34",
+          "#c36154",
+          "#da8e83",
+          "#efbbb2",
+          "#ffe8e3"
+        ]
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "Open Green",
+        "canonical": "#5fd38a",
+        "tonalRamp": [
+          "#020f06",
+          "#032e16",
+          "#005028",
+          "#00763b",
+          "#31995c",
+          "#73b788",
+          "#aad6b6",
+          "#e0f5e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The MAFFIA 18 hero mark only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; gold on the price section."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service names, step legends, barber names, confirmation heading."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Board prices, ticket and mobile-bar totals; always gold, tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 60-62ch; 1rem under 760px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small tracked uppercase labels: top strip, contact terms, time groups, weekdays."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tube-glow",
+        "value": "0 0 1px #fff, 0 2px 18px rgba(255, 255, 255, 0.35)",
+        "purpose": "The fluorescent tube rule only."
+      },
+      {
+        "name": "status-ring",
+        "value": "0 0 0 4px rgba(95, 211, 138, .18)",
+        "purpose": "Open-status dot when the stand is open."
+      },
+      {
+        "name": "float",
+        "value": "0 6px 18px rgba(0, 0, 0, .45)",
+        "purpose": "Fixed WhatsApp button only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "System ease for every movement."
+      },
+      {
+        "name": "shutter-rise",
+        "value": "1.5s, 0.35s delay, translateY(-101%)",
+        "purpose": "Hero shutter wipe on load; removed under reduced motion."
+      },
+      {
+        "name": "reveal",
+        "value": "0.8s, opacity + translateY(24px)",
+        "purpose": "Section reveal on scroll (JS only, disabled under reduced motion)."
+      },
+      {
+        "name": "stamp",
+        "value": "0.6s, from scale(.4) rotate(-20deg)",
+        "purpose": "Confirmation stamp entrance."
+      },
+      {
+        "name": "notice-roll",
+        "value": "0.5s, translateY(100%) in / -100% out",
+        "purpose": "Top-strip notice rotation."
+      },
+      {
+        "name": "state",
+        "value": "0.15s-0.3s",
+        "purpose": "Hover and selection color/border transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1020px"
+      },
+      {
+        "name": "nav-overlay",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-oro",
+      "description": "Primary action (Reservar, send to WhatsApp): gold sign lettering you can press.",
+      "html": "<button class=\"ds-btn ds-btn-oro\">Reservar turno</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;line-height:1;padding:.85rem 1.35rem;border:2px solid transparent;border-radius:2px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:2px solid var(--oro-claro,#f3d27a);outline-offset:3px;} .ds-btn-oro{background:var(--oro,#e0b54c);color:#14100a;} .ds-btn-oro:hover{background:var(--oro-claro,#f3d27a);}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-linea",
+      "description": "Secondary action on the wall.",
+      "html": "<button class=\"ds-btn ds-btn-linea\">Ver precios</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;line-height:1;padding:.85rem 1.35rem;border:2px solid transparent;border-radius:2px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:2px solid var(--oro-claro,#f3d27a);outline-offset:3px;} .ds-btn-linea{background:transparent;color:var(--texto,#e9ebf2);border-color:var(--linea-fuerte,rgba(233,237,248,.24));} .ds-btn-linea:hover{border-color:var(--oro,#e0b54c);color:var(--oro-claro,#f3d27a);}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "campo-input",
+      "description": "Booking data field; gold border on focus, coral when invalid.",
+      "html": "<label class=\"ds-campo\"><span>Nombre</span><input placeholder=\"Tu nombre\"></label>",
+      "css": ".ds-campo{display:flex;flex-direction:column;gap:.4rem;font-family:\"Barlow\",system-ui,sans-serif;color:var(--texto,#e9ebf2);} .ds-campo span{font-weight:600;font-size:.95rem;} .ds-campo input{font:inherit;color:var(--texto,#e9ebf2);background:var(--muro-2,#12141b);border:1px solid var(--linea-fuerte,rgba(233,237,248,.24));border-radius:2px;padding:.85rem 1rem;transition:border-color .15s;} .ds-campo input::placeholder{color:#8d93a1;} .ds-campo input:focus{outline:none;border-color:var(--oro,#e0b54c);}"
+    },
+    {
+      "name": "Option Tile",
+      "kind": "chip",
+      "refersTo": "opcion",
+      "description": "Booking choice tile (service, barber, day, time); gold border when checked.",
+      "html": "<label class=\"ds-opcion\"><input type=\"radio\" name=\"ds-o\" checked><span class=\"ds-caja\"><span>Degradado</span><span class=\"ds-extra\">S/15</span></span></label><label class=\"ds-opcion\"><input type=\"radio\" name=\"ds-o\"><span class=\"ds-caja\"><span>Cl&aacute;sico</span><span class=\"ds-extra\">S/10</span></span></label>",
+      "css": ".ds-opcion{display:block;cursor:pointer;margin-bottom:.6rem;font-family:\"Barlow\",system-ui,sans-serif;color:var(--texto,#e9ebf2);} .ds-opcion input{position:absolute;opacity:0;pointer-events:none;} .ds-caja{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:3.6rem;padding:.75rem 1rem;background:var(--muro-2,#12141b);border:1px solid var(--linea,rgba(233,237,248,.12));font-weight:600;transition:border-color .15s,background-color .15s;} .ds-opcion:hover .ds-caja{border-color:var(--linea-fuerte,rgba(233,237,248,.24));} .ds-opcion input:focus-visible+.ds-caja{outline:2px solid var(--oro-claro,#f3d27a);outline-offset:2px;} .ds-opcion input:checked+.ds-caja{border-color:var(--oro,#e0b54c);background:#1c1810;} .ds-extra{color:var(--texto-2,#a9aebb);font-variant-numeric:tabular-nums;font-weight:500;} .ds-opcion input:checked+.ds-caja .ds-extra{color:var(--oro,#e0b54c);}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Header links with a gold underline wiping in from the left, plus the compact gold CTA.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Precios</a><a href=\"#\">Equipo</a><a href=\"#\">Local</a><a href=\"#\" class=\"ds-nav-cta\">Reservar</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:2rem;font-family:\"Barlow\",system-ui,sans-serif;background:var(--muro,#0a0b0f);padding:1rem;} .ds-nav a{color:var(--texto,#e9ebf2);text-decoration:none;font-weight:500;position:relative;padding:.4rem 0;} .ds-nav a:not(.ds-nav-cta)::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--oro,#e0b54c);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(0.16,1,0.3,1);} .ds-nav a:not(.ds-nav-cta):hover::after{transform:scaleX(1);} .ds-nav a:focus-visible{outline:2px solid var(--oro-claro,#f3d27a);outline-offset:3px;} .ds-nav a.ds-nav-cta{font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem;padding:.7rem 1.1rem;background:var(--oro,#e0b54c);color:#14100a;border-radius:2px;} .ds-nav a.ds-nav-cta:hover{background:var(--oro-claro,#f3d27a);}"
+    },
+    {
+      "name": "Price Board",
+      "kind": "card",
+      "refersTo": "precios-letrero",
+      "description": "The stand's real sign as a component: brown board, double gold frame, dotted leaders, gold tabular prices.",
+      "html": "<div class=\"ds-letrero\"><h3>Cortes</h3><button class=\"ds-fila\"><span class=\"ds-n\">Degradado</span><span class=\"ds-p\"></span><span class=\"ds-pr\">S/15</span></button><button class=\"ds-fila\" aria-pressed=\"true\"><span class=\"ds-n\">Cl&aacute;sico</span><span class=\"ds-p\"></span><span class=\"ds-pr\">S/10</span></button></div>",
+      "css": ".ds-letrero{background:var(--letrero,#1a120b);border:1px solid rgba(224,181,76,.35);outline:1px solid rgba(224,181,76,.12);outline-offset:8px;padding:2rem;margin:10px;} .ds-letrero h3{font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.15rem;letter-spacing:.18em;color:var(--oro,#e0b54c);margin:0 0 .5rem;padding-bottom:.75rem;border-bottom:2px solid var(--oro,#e0b54c);} .ds-fila{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:.75rem;text-align:left;background:none;border:0;border-bottom:1px solid rgba(196,179,152,.16);padding:1.1rem .25rem;color:var(--texto,#e9ebf2);cursor:pointer;transition:background-color .2s;} .ds-fila:hover,.ds-fila[aria-pressed=\"true\"]{background:var(--letrero-2,#24190f);} .ds-fila:focus-visible{outline:2px solid var(--oro-claro,#f3d27a);outline-offset:3px;} .ds-n{font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.5rem;line-height:1.05;} .ds-p{border-bottom:2px dotted rgba(196,179,152,.4);transform:translateY(-.3em);min-width:1rem;} .ds-pr{font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:800;font-size:1.7rem;color:var(--oro,#e0b54c);font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Turno Ticket",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Sticky booking receipt topped by the tube rule; dashed rows over a gold total.",
+      "html": "<aside class=\"ds-ticket\"><div class=\"ds-tubo\"></div><dl><div><dt>Servicio</dt><dd>Degradado</dd></div><div><dt>D&iacute;a</dt><dd>S&aacute;b 12</dd></div></dl><div class=\"ds-total\"><span>Total</span><strong>S/15</strong></div></aside>",
+      "css": ".ds-ticket{background:var(--muro-2,#12141b);border:1px solid var(--linea,rgba(233,237,248,.12));padding:0 1.5rem 1.5rem;font-family:\"Barlow\",system-ui,sans-serif;color:var(--texto,#e9ebf2);max-width:380px;} .ds-tubo{height:3px;margin:0 -1.5rem 1.5rem;background:var(--tubo,#f1f5ff);box-shadow:0 0 1px #fff,0 2px 18px rgba(255,255,255,.35);} .ds-ticket dl{margin:0 0 1.25rem;} .ds-ticket dl div{display:grid;grid-template-columns:5.5rem 1fr;gap:.75rem;padding:.7rem 0;border-top:1px dashed var(--linea-fuerte,rgba(233,237,248,.24));} .ds-ticket dt{color:var(--texto-2,#a9aebb);font-size:.9rem;} .ds-ticket dd{margin:0;font-weight:600;} .ds-total{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--texto,#e9ebf2);padding-top:.9rem;} .ds-total span{font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.3rem;} .ds-total strong{font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:900;font-size:2.5rem;color:var(--oro,#e0b54c);line-height:1;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Shutter",
+      "kind": "custom",
+      "refersTo": "persiana",
+      "description": "Flat steel panel that wipes up off the hero on load; hidden under reduced motion.",
+      "html": "<div class=\"ds-hero\"><div class=\"ds-persiana\"><span></span></div><p>MAFFIA<b>18</b></p></div>",
+      "css": ".ds-hero{position:relative;height:220px;overflow:hidden;background:var(--muro,#0a0b0f);display:flex;align-items:flex-end;padding:1rem;} .ds-hero p{margin:0;font-family:\"Big Shoulders Display\",\"Barlow\",sans-serif;font-weight:900;font-size:4rem;line-height:.82;color:var(--texto,#e9ebf2);} .ds-hero b{color:var(--oro,#e0b54c);} .ds-persiana{position:absolute;inset:0;z-index:2;background:var(--acero,#24456f);animation:ds-subir 1.5s cubic-bezier(0.16,1,0.3,1) .35s forwards;} .ds-persiana span{position:absolute;left:50%;bottom:20px;width:120px;height:10px;margin-left:-60px;background:var(--muro,#0a0b0f);border-radius:2px;} @keyframes ds-subir{to{transform:translateY(-101%);}} @media (prefers-reduced-motion:reduce){.ds-persiana{display:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stand After Hours",
+    "overview": "The site is the stand at Av 10 de Junio, Stand D, rebuilt in CSS: near-black blue walls, a gold-foil sign, cold white fluorescent tubes, and the steel frame of the shutter. Every surface is a piece of that stall. The page opens with the shutter rolling up off the crew's photo, prices hang on a warm brown board copied from the stand's real sign, and the booking flow ends in a paper-like \"turno\" ticket.\n\nDensity is street-level and confident: huge condensed uppercase signage over quiet Barlow text, with gold doing the talking. Corners stay square, depth comes from tonal wall layers and hairline rules rather than shadows, and light only appears where a real tube or sign would put it.\n\nThe system expands the incumbent brand (the gold-foil logo and the stand interior); it does not rebrand. Gold belongs to the sign, so it marks prices, the primary action, selected state and headings set like sign lettering, and nothing else.",
+    "keyCharacteristics": [
+      "Near-black blue wall layers (`muro`, `muro-2`, `muro-3`) carry all depth.",
+      "Gold foil (`oro`) is the single accent, used like sign lettering.",
+      "Condensed uppercase signage (Big Shoulders Display) over plain Barlow body.",
+      "Square corners; 2px hairline softening on controls; circles only for faces, the stamp and status lights.",
+      "One glowing element: the fluorescent tube rule.",
+      "Signature motion: the flat steel shutter wiping up on load."
+    ],
+    "rules": [
+      {
+        "name": "The Sign Lettering Rule",
+        "body": "Gold is the sign, not decoration. It appears on prices, the primary action, selection, and headings set as sign lettering; never as a background wash or a section fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real Sign Rule",
+        "body": "`letrero` brown exists because the stand's real sign is that brown. It belongs to the price board alone; a new warm surface needs its own source in the real stand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Price Rule",
+        "body": "Every price and time slot uses tabular figures so columns line up like a printed board.",
+        "section": "typography"
+      },
+      {
+        "name": "The Emitted Light Rule",
+        "body": "Glow belongs to light sources (the tube, the status light). Cards, tiles and panels never get shadows; they sit on a different coat of wall.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Double Frame Rule",
+        "body": "The price board is framed twice, like a mounted sign: a 1px gold border at 35% and a 1px gold outline at 12% offset 8px (5px on phones).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep gold to prices, the primary action, selection and sign-lettered headings (The Sign Lettering Rule).",
+      "**Do** build depth from the three wall coats and hairlines; tiles and panels stay flat.",
+      "**Do** keep corners square; use the 2px hairline only on controls and circles only for faces, the stamp and status lights.",
+      "**Do** set display type uppercase and tight; set every price and time in tabular figures.",
+      "**Do** use the tube rule as the one glowing line, and the system ease `cubic-bezier(0.16, 1, 0.3, 1)` for motion.",
+      "**Do** respect reduced motion: no shutter, no reveal offsets, no smooth scroll."
+    ],
+    "donts": [
+      "**Don't** reuse `letrero` brown outside the price board (The Real Sign Rule).",
+      "**Don't** put drop shadows on cards, tiles or panels (The Emitted Light Rule).",
+      "**Don't** round panels, tiles or photos.",
+      "**Don't** add a second accent hue; `acero` is the shutter and `piso` is reserved for small markers."
+    ]
+  }
+}

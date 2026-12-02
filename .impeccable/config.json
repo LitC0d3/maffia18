@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-02T04:49:52.788Z",
+        "reason": "model: ribs are the metal roll-up shutter (persiana) of the real stand, the page's signature reveal"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T04:50:08.496Z",
+        "reason": "model: franja/equipo/confirmacion have padding via clamp() CSS vars (verified in screenshots); local's top edge is a deliberate full-bleed photo"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "font awesome 6 free",
+        "createdAt": "2026-12-02T04:56:32.928Z",
+        "reason": "model: icon font for the check glyph on selected price rows, not a text face"
+      }
+    ]
+  }
+}

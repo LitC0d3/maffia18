@@ -1,557 +1,281 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maffia18 - BarberShop</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="shortcut icon" href="" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maffia18 BarberShop · Reserva tu turno</title>
+  <meta name="description" content="Maffia18 BarberShop. Cortes, degradados, barba y colorimetría. Abierto todos los días de 9:00 am a 8:00 pm. Reserva tu turno por WhatsApp.">
+  <meta name="theme-color" content="#0a0b0f">
+  <meta property="og:title" content="Maffia18 BarberShop">
+  <meta property="og:description" content="El estilo es un reflejo de tu actitud y personalidad. Reserva tu turno.">
+  <meta property="og:image" content="img/opt/equipo.jpg">
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="preloader">
-        <div class="loader">
-            <img src="img/logo.png" alt="Logo Maffia18" class="logo-loader">
-            <div class="loading-bar"></div>
-        </div>
+  <a class="saltar" href="#reservar">Saltar a reservar</a>
+
+  <!-- Franja superior -->
+  <div class="franja" role="region" aria-label="Avisos">
+    <div class="franja__in">
+      <div class="franja__redes">
+        <a href="https://www.instagram.com/maffia18_/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+      <div class="franja__slider">
+        <button class="franja__flecha" id="franja-prev" aria-label="Aviso anterior"><i class="fas fa-chevron-left"></i></button>
+        <p class="franja__avisos" aria-live="off">
+          <span class="activo">Reserva ahora y salva tu barba</span>
+          <span>Experiencia garantizada desde el primer corte</span>
+          <span>¡Ofertas especiales esta semana!</span>
+        </p>
+        <button class="franja__flecha" id="franja-next" aria-label="Aviso siguiente"><i class="fas fa-chevron-right"></i></button>
+      </div>
     </div>
-    <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const preloader = document.getElementById('preloader');
+  </div>
 
-    // Función para ocultar el preloader
-    function hidePreloader() {
-        preloader.style.opacity = '0';
-        preloader.style.transition = 'opacity 0.5s ease';
-        
-        setTimeout(function() {
-            preloader.style.display = 'none';
-            // Aquí puedes agregar cualquier animación adicional para los elementos de la página
-            animatePageElements();
-        }, 500);
-    }
-
-    // Comprueba si la página ya está completamente cargada
-    if (document.readyState === 'complete') {
-        hidePreloader();
-    } else {
-        // Si no está completamente cargada, espera a que se cargue
-        window.addEventListener('load', hidePreloader);
-    }
-});
-
-function animatePageElements() {
-    // Agrega aquí las animaciones para los elementos de tu página
-    // Por ejemplo:
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 1s ease';
-    document.body.style.opacity = '1';
-}
-    </script>
-    <div class="fixed-slider-wrapper">
-        <div class="header-slider">
-            <div class="slider-container">
-                <div class="social-icons">
-                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
-                </div>
-                
-                <div class="slider-content">
-                    <button class="slider-arrow prev" id="prevBtn">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    
-                    <div class="slider-track">
-                        <div class="slider-item active">RESERVA AHORA Y SALVA TU BARBA</div>
-                        <div class="slider-item">ENVÍO GRATIS COMPRAS MAYORES A S/ 100 (LIMA METROPOLITANA)</div>
-                        <div class="slider-item">¡OFERTAS ESPECIALES ESTA SEMANA!</div>
-                    </div>
-
-                    <button class="slider-arrow next" id="nextBtn">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+  <header class="cabecera" id="cabecera">
+    <div class="cabecera__in">
+      <a href="#inicio" class="cabecera__logo" aria-label="Maffia18, ir al inicio">
+        <img src="img/logo.png" alt="Maffia18 Barber Shop" width="833" height="492">
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicios">Precios</a>
+        <a href="#trabajo">El trabajo</a>
+        <a href="#equipo">Nuestra Maffia</a>
+        <a href="#local">Local</a>
+        <a href="#reservar" class="btn btn--oro nav__cta">Reservar turno</a>
+      </nav>
+      <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
     </div>
-<!--SCRIPT SLIDER-->
-    <script src="js/slider.js"></script>
+  </header>
 
-    <header class="header">
-        <div class="container">
-          <img src="img/logo.png" alt="Logo" class="logo">
-          <nav class="nav">
-            <ul class="nav-list">
-              <li><a href="#sobre">Sobre</a></li>
-              <li><a href="#servicios">Servicios</a></li>
-              <li><a href="#equipo">Nuestra Maffia</a></li>
-              <li><a href="#local">Local</a></li>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <picture class="hero__foto">
+        <source media="(max-width: 720px)" srcset="img/opt/equipo-movil.jpg">
+        <img src="img/opt/equipo.jpg" alt="Barberos de Maffia18 cortando a dos clientes en el local" fetchpriority="high">
+      </picture>
+      <div class="persiana" aria-hidden="true"><span class="persiana__asa"></span></div>
+      <div class="hero__in">
+        <h1 class="hero__titulo">Maffia<span>18</span></h1>
+        <p class="hero__lema">El estilo es un reflejo de tu actitud y personalidad.</p>
+        <div class="hero__acciones">
+          <a href="#reservar" class="btn btn--oro btn--grande">Reservar turno</a>
+          <a href="#servicios" class="btn btn--linea btn--grande">Ver precios</a>
+        </div>
+        <p class="estado" id="estado"><span class="estado__punto"></span><span class="estado__texto">Lunes a domingo · 9:00 am – 8:00 pm</span></p>
+      </div>
+      <div class="tubo hero__tubo" aria-hidden="true"></div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="precios" id="servicios" aria-labelledby="precios-titulo">
+      <div class="precios__letrero">
+        <h2 id="precios-titulo" class="titulo titulo--oro">Precios</h2>
+        <p class="precios__nota">Toca un servicio para agregarlo a tu turno.</p>
+        <div class="precios__cols">
+          <div class="precios__col">
+            <h3 class="precios__grupo">Cortes</h3>
+            <ul class="lista-precios">
+              <li><button class="fila" data-servicio="clasico"><span class="fila__nombre">Clásico</span><span class="fila__puntos"></span><span class="fila__precio">S/10</span></button></li>
+              <li><button class="fila" data-servicio="degradado"><span class="fila__nombre">Degradado</span><span class="fila__puntos"></span><span class="fila__precio">S/15</span></button></li>
+              <li><button class="fila" data-servicio="limpieza"><span class="fila__nombre">Limpieza facial</span><span class="fila__puntos"></span><span class="fila__precio">S/30</span><span class="fila__desc">Tratamiento exfoliante humectante en el rostro</span></button></li>
+              <li><button class="fila" data-servicio="depilacion"><span class="fila__nombre">Depilación</span><span class="fila__puntos"></span><span class="fila__precio">S/30</span><span class="fila__desc">Ceja, nariz y oído</span></button></li>
             </ul>
-          </nav>
-          <div class="boton-header">
-          <button class="btn btn-agendar">Agendar cita</button>
+          </div>
+          <div class="precios__col">
+            <h3 class="precios__grupo">Barba</h3>
+            <ul class="lista-precios">
+              <li><button class="fila" data-servicio="recorte-barba"><span class="fila__nombre">Recorte alineado de barba o bigote</span><span class="fila__puntos"></span><span class="fila__precio">S/20</span><span class="fila__desc">Preshave, espuma caliente, toalla fría y caliente, aromaterapia, aftershave y masaje dermo calmante</span></button></li>
+              <li><button class="fila" data-servicio="afeitado"><span class="fila__nombre">Afeitado de barba</span><span class="fila__puntos"></span><span class="fila__precio">S/30</span><span class="fila__desc">Preshave, espuma caliente, pasada de navaja, toalla fría y caliente, aromaterapia, aftershave y masaje dermo calmante</span></button></li>
+              <li><button class="fila" data-servicio="coloracion"><span class="fila__nombre">Coloración</span><span class="fila__puntos"></span><span class="fila__precio">S/35</span><span class="fila__desc">Coloración de barba o bigote</span></button></li>
+            </ul>
+          </div>
         </div>
-          <button class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+      </div>
+    </section>
+
+    <!-- EL TRABAJO / SOBRE NOSOTROS -->
+    <section class="trabajo" id="trabajo" aria-labelledby="trabajo-titulo">
+      <div class="trabajo__videos">
+        <figure>
+          <video autoplay muted loop playsinline preload="metadata" poster="img/opt/corte-poster.jpg">
+            <source src="img/cortes/corte.mp4" type="video/mp4">
+          </video>
+          <figcaption>Degradado con diseño a navaja</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline preload="metadata" poster="img/opt/corte2-poster.jpg">
+            <source src="img/cortes/corte2.mp4" type="video/mp4">
+          </video>
+          <figcaption>Mid fade con textura</figcaption>
+        </figure>
+      </div>
+      <div class="trabajo__texto">
+        <h2 id="trabajo-titulo" class="titulo">Sobre nosotros</h2>
+        <p>En nuestra barbería, no solo nos especializamos en cortes de cabello y afeitados, sino que brindamos una experiencia única a cada cliente que cruza nuestras puertas. Cada visita es más que una simple sesión de belleza: es un momento de relajación y cuidado personalizado.</p>
+        <p>Nuestros barberos no solo son expertos en su oficio, sino que también son artistas dedicados a su arte. Desde cortes clásicos hasta estilos modernos y atrevidos, cada servicio se adapta a las preferencias únicas de nuestros clientes. Nos enorgullece no solo seguir las tendencias, sino establecerlas con creatividad y pasión.</p>
+        <p>Además, nos preocupamos por crear un ambiente acogedor y amigable. Aquí, nuestros clientes se sienten como en casa, disfrutando de conversaciones animadas y un trato personalizado que va más allá de las expectativas habituales.</p>
+        <a href="https://www.instagram.com/maffia18_/" class="enlace" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Más cortes en @maffia18_</a>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section class="equipo" id="equipo" aria-labelledby="equipo-titulo">
+      <div class="equipo__cab">
+        <h2 id="equipo-titulo" class="titulo">Nuestra Maffia</h2>
+        <p>Elige con quién te cortas. Tu reserva llega por WhatsApp a Maffia18 y te confirmamos el turno.</p>
+      </div>
+      <div class="equipo__grid" id="equipo-grid"><!-- Se llena desde script.js (BARBEROS) --></div>
+    </section>
+
+    <!-- RESERVAR -->
+    <section class="reservar" id="reservar" aria-labelledby="reservar-titulo">
+      <div class="reservar__cab">
+        <h2 id="reservar-titulo" class="titulo">Reserva tu turno</h2>
+        <p>Elige servicio, barbero, día y hora. Tu reserva llega al WhatsApp de Maffia18 y te confirmamos por ahí.</p>
+        <div class="cita-guardada" id="cita-guardada" hidden></div>
+      </div>
+
+      <form class="reserva" id="reserva" novalidate>
+        <div class="reserva__pasos">
+          <fieldset class="paso" id="paso-servicio">
+            <legend><span class="paso__n">1</span>¿Qué te haces?</legend>
+            <div class="opciones opciones--servicios" id="op-servicios"></div>
+            <p class="error" id="err-servicio" hidden>Elige al menos un servicio.</p>
+          </fieldset>
+
+          <fieldset class="paso" id="paso-barbero">
+            <legend><span class="paso__n">2</span>¿Con quién?</legend>
+            <div class="opciones opciones--barberos" id="op-barberos"></div>
+          </fieldset>
+
+          <fieldset class="paso" id="paso-dia">
+            <legend><span class="paso__n">3</span>¿Qué día?</legend>
+            <div class="dias" id="op-dias"></div>
+            <p class="error" id="err-dia" hidden>Elige un día.</p>
+          </fieldset>
+
+          <fieldset class="paso" id="paso-hora">
+            <legend><span class="paso__n">4</span>¿A qué hora?</legend>
+            <div id="op-horas" class="horas"></div>
+            <p class="error" id="err-hora" hidden>Elige una hora.</p>
+          </fieldset>
+
+          <fieldset class="paso" id="paso-datos">
+            <legend><span class="paso__n">5</span>Tus datos</legend>
+            <div class="campos">
+              <label class="campo">
+                <span>Nombre</span>
+                <input type="text" id="nombre" name="nombre" autocomplete="given-name" placeholder="Cómo te llamamos" required maxlength="40">
+                <small class="error" id="err-nombre" hidden>Escribe tu nombre.</small>
+              </label>
+              <label class="campo">
+                <span>Celular</span>
+                <div class="campo__tel"><span>+51</span><input type="tel" id="celular" name="celular" inputmode="numeric" autocomplete="tel-national" placeholder="9XX XXX XXX" required maxlength="11"></div>
+                <small class="error" id="err-celular" hidden>Debe tener 9 dígitos y empezar con 9.</small>
+              </label>
+              <label class="campo campo--ancho">
+                <span>Nota para el barbero <em>(opcional)</em></span>
+                <textarea id="nota" name="nota" rows="2" maxlength="160" placeholder="Ej: degradado bajo, dejar arriba largo"></textarea>
+              </label>
+            </div>
+          </fieldset>
         </div>
-      </header>
 
-        <main>
-            <h1 data-aos="fade-up">BarberShop Maffia18</h1>
-            <h2 data-aos="fade-up">EL ESTILO ES UN REFLEJO DE TU ACTITUD Y PERSONALIDAD</h2>
-            <p data-aos="fade-up" data-aos-delay="200">Horario de atención: 09:00 a 6:00 pm</p>
-            <button class="btn btn-agendar" data-aos="fade-up" data-aos-delay="400">Agendar cita</button>
-        </main>
+        <!-- TICKET DE TURNO -->
+        <aside class="ticket" id="ticket" aria-label="Resumen de tu turno">
+          <div class="tubo" aria-hidden="true"></div>
+          <div class="ticket__cab">
+            <img src="img/logo.png" alt="" width="833" height="492">
+            <span>Turno</span>
+          </div>
+          <dl class="ticket__datos">
+            <div><dt>Servicio</dt><dd id="t-servicio" class="vacio">Sin elegir</dd></div>
+            <div><dt>Barbero</dt><dd id="t-barbero">Cualquiera disponible</dd></div>
+            <div><dt>Día</dt><dd id="t-dia" class="vacio">Sin elegir</dd></div>
+            <div><dt>Hora</dt><dd id="t-hora" class="vacio">Sin elegir</dd></div>
+          </dl>
+          <div class="ticket__total"><span>Total</span><strong id="t-total">S/0</strong></div>
+          <button type="submit" class="btn btn--oro btn--grande btn--bloque" id="enviar"><i class="fab fa-whatsapp"></i> Enviar reserva por WhatsApp</button>
+          <p class="ticket__pie">Pagas en el local. Si no puedes venir, avísanos por WhatsApp.</p>
+        </aside>
 
-        <section id="sobre" class="sobre">
-            <div class="sobre-imagens" data-aos="fade-right">
-                <video autoplay muted loop playsinline style="width: 48%; margin: 1%; object-fit: cover; border-radius: 10px;">
-                    <source src="img/cortes/corte.mp4" type="video/mp4">
-                    Tu navegador no soporta videos HTML5.
-                </video>
-                <div class="video-container" style="width: 48%; margin: 1%; position: relative; overflow: hidden; border-radius: 10px;">
-                    <video autoplay muted loop playsinline style="width: 100%; height: auto; object-fit: cover; position: absolute; top: 0; left: 0;">
-                        <source src="img/cortes/corte2.mp4" type="video/mp4">
-                        Tu navegador no soporta videos HTML5.
-                    </video>
-                </div>
-            </div>
-            
-            
-            <div class="sobre-texto" data-aos="fade-left">
-                <div class="sobre-nosotros">
-                <h2 class="equipo-titulo">Sobre Nosotros</h2>
-            </div>
-            <p>En nuestra barbería, no solo nos especializamos en cortes de cabello y afeitados, sino que brindamos una experiencia única a cada cliente que cruza nuestras puertas. Cada visita es más que una simple sesión de belleza: es un momento de relajación y cuidado personalizado.</p>
-            <p>Nuestros barberos no solo son expertos en su oficio, sino que también son artistas dedicados a su arte. Desde cortes clásicos hasta estilos modernos y atrevidos, cada servicio se adapta a las preferencias únicas de nuestros clientes. Nos enorgullece no solo seguir las tendencias, sino establecerlas con creatividad y pasión.</p>
-            <p>Además, nos preocupamos por crear un ambiente acogedor y amigable. Aquí, nuestros clientes se sienten como en casa, disfrutando de conversaciones animadas y un trato personalizado que va más allá de las expectativas habituales.</p>
-            <p>Nuestro horario de atención es de 09:00 a 18:00 horas, de lunes a sábado.</p>
-            
-            </div>
-        </section>
-        <section id="servicios" class="servicios">
-            <div class="servicios-container">
-                <!-- Columna Cortes -->
-                <div class="servicios-column">
-                    <h2 class="servicios-titulo">CORTES</h2>
-                    <div class="servicio-item">
-                        <div class="servicio-info">
-                            <h3>CLASICO</h3>
-                        </div>
-                        <div class="servicio-precio">S./10</div>
-                    </div>
-                    
-                    <div class="servicio-item">
-                        <div class="servicio-info">
-                            <h3>DEGRADADO</h3>
-                        </div>
-                        <div class="servicio-precio">S./15</div>
-                    </div>
-                    
-                    <div class="servicio-item">
-                        <div class="servicio-info">
-                            <h3>LIMPIEZA FACIAL</h3>
-                            <p class="servicio-descripcion">Tratamiento exfoliante humectante en el rostro</p>
-                        </div>
-                        <div class="servicio-precio">S./30</div>
-                    </div>
-                    
-                    <div class="servicio-item">
-                        <div class="servicio-info">
-                            <h3>DEPILACIÓN</h3>
-                            <p class="servicio-descripcion">Ceja, nariz y oído</p>
-                        </div>
-                        <div class="servicio-precio">S./30</div>
-                    </div>
-                </div>
-        
-                <!-- Columna BARBA -->
-                <div class="servicios-column">
-                    <h2 class="servicios-titulo">BARBA</h2>
-                    <div class="servicio-item">
-                        <div class="servicio-info">
-                            <h3>RECORTE ALINEADO DE BARBA O BIGOTE</h3>
-                            <p class="servicio-descripcion">Preshave, espuma caliente, toalla fría y caliente, aromaterapia, aftershave y masaje dermo calmante</p>
-                        </div>
-                        <div class="servicio-precio">S./20</div>
-                    </div>
-                    
-                    <div class="servicio-item">
-                        <div class="servicio-info">
-                            <h3>AFEITADO DE BARBA</h3>
-                            <p class="servicio-descripcion">Preshave, espuma caliente, pasada de navaja, toalla fría y caliente, aromaterapia, aftershave y masaje dermo calmante</p>
-                        </div>
-                        <div class="servicio-precio">S./30</div>
-                    </div>
-                    
-                    <div class="servicio-item">
-                        <div class="servicio-info">
-                            <h3>COLORACIÓN</h3>
-                            <p class="servicio-descripcion">Coloración de barba o bigote</p>
-                        </div>
-                        <div class="servicio-precio">S./35</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="equipo" class="nuestro-equipo">
-            <div class="equipo-container">
-                <h2 class="equipo-titulo">Nuestra Maffia</h2>
-                <p class="equipo-subtitulo">Conoce a nuestros expertos barberos profesionales</p>
-                
-                <div class="equipo-grid">
-                    <!-- Tarjeta de Barbero -->
-                    <div class="barbero-card">
-                        <div class="barbero-imagen-container">
-                            <img src="img/barberos/anze.jpeg" alt="Max Zelaya Ayala" class="barbero-imagen">
-                            <div class="barbero-overlay">
-                                <div class="barbero-especialidades">
-                                    <span>✂️ Cortes Modernos</span>
-                                    <span>🪒 Barbas Estilizadas</span>
-                                    <span>💈 Afeitado Clásico</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="barbero-info">
-                            <h3 class="barbero-nombre">Max Zelaya Ayala</h3>
-                            <p class="barbero-titulo">Master Barber</p>
-                            <div class="barbero-redes">
-                                <a href="#" class="red-social" aria-label="TikTok">
-                                    <i class="fab fa-tiktok"></i>
-                                </a>
-                                <a href="#" class="red-social" aria-label="Instagram">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="#" class="red-social" aria-label="Facebook">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="barbero-card">
-                        <div class="barbero-imagen-container">
-                            <img src="img/barberos/anze.jpeg" alt="Max Zelaya Ayala" class="barbero-imagen">
-                            <div class="barbero-overlay">
-                                <div class="barbero-especialidades">
-                                    <span>✂️ Cortes Modernos</span>
-                                    <span>🪒 Barbas Estilizadas</span>
-                                    <span>💈 Afeitado Clásico</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="barbero-info">
-                            <h3 class="barbero-nombre">Max Zelaya Ayala</h3>
-                            <p class="barbero-titulo">Master Barber</p>
-                            <div class="barbero-redes">
-                                <a href="#" class="red-social" aria-label="TikTok">
-                                    <i class="fab fa-tiktok"></i>
-                                </a>
-                                <a href="#" class="red-social" aria-label="Instagram">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="#" class="red-social" aria-label="Facebook">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>                    <div class="barbero-card">
-                        <div class="barbero-imagen-container">
-                            <img src="img/barberos/anze.jpeg" alt="Max Zelaya Ayala" class="barbero-imagen">
-                            <div class="barbero-overlay">
-                                <div class="barbero-especialidades">
-                                    <span>✂️ Cortes Modernos</span>
-                                    <span>🪒 Barbas Estilizadas</span>
-                                    <span>💈 Afeitado Clásico</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="barbero-info">
-                            <h3 class="barbero-nombre">Max Zelaya Ayala</h3>
-                            <p class="barbero-titulo">Master Barber</p>
-                            <div class="barbero-redes">
-                                <a href="#" class="red-social" aria-label="TikTok">
-                                    <i class="fab fa-tiktok"></i>
-                                </a>
-                                <a href="#" class="red-social" aria-label="Instagram">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="#" class="red-social" aria-label="Facebook">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="local" class="local-section">
-            <div class="local-container">
-                <div class="local-info">
-                    <h2 class="local-titulo">Nuestro Local</h2>
-                    <div class="local-detalles">
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h3>Dirección</h3>
-                                <p>Av 10 de Junio Local Stand D</p>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-clock"></i>
-                            <div>
-                                <h3>Horario</h3>
-                                <p>Lunes a Sábado: 9:00 AM - 8:00 PM</p>
-                                <p>Domingo: 10:00 AM - 6:00 PM</p>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-phone-alt"></i>
-                            <div>
-                                <h3>Contacto</h3>
-                                <p>Tel: (51) 5234 6234</p>
-                                <p>WhatsApp: (51) 993 677 504</p>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="https://maps.google.com/?q=Av+Miguel+Grau+701,+San+Martín+de+Porres+15102" class="direcciones-btn" target="_blank">
-                        Cómo llegar
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    </div>
-                    <div class="mapa-container">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.038119825354!2d-77.07296808517993!3d-12.03720799152969!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105cfadfa5a4cfd%3A0xb085c7a0802724f6!2sAv.%20Miguel%20Grau%20701%2C%20San%20Mart%C3%ADn%20de%20Porres%2015102!5e0!3m2!1ses-419!2spe!4v1700000000000!5m2!1ses-419!2spe"
-                            width="100%"
-                            height="100%"
-                            style="border:0;"
-                            allowfullscreen=""
-                            loading="lazy">
-                        </iframe>
-                    </div>
-                    
-        </section>
-    </div>
-    
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <center>
-                <div class="social-links" style="margin-right: 20px;">
-                    <a href="https://www.instagram.com/maffia18_/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><br>
-                    <p></p>
-                    <img src="img/logo.png" alt="Logo Barbería" class="footer-logo">
-                    <p> Derechos Reservados Maffia18 - 2024</p>
-                </div>
-            </div></center>
+        <!-- Barra fija móvil -->
+        <div class="barra-movil" id="barra-movil" aria-hidden="true">
+          <div><strong id="b-total">S/0</strong><span id="b-resumen">Elige un servicio</span></div>
+          <a href="#ticket" class="btn btn--oro">Ver turno</a>
         </div>
-    </footer>
-    
-    <a href="https://wa.me/993677504" class="whatsapp-button" aria-label="Contacto vía WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+      </form>
 
-<!-- Modal -->
-<div id="modal-agendar" class="modal">
-    <div class="modal-content" data-aos="zoom-in">
-        <span class="close">&times;</span>
-        <h2>Agendar Cita</h2>
-        <form action="#">
-            <label for="nombre">Nombre:</label><br>
-            <input type="text" id="nombre" name="nombre" required><br><br>
-            <label for="telefono">Teléfono:</label><br>
-            <input type="tel" id="telefono" name="telefono" required><br><br>
-            <label for="servicio">Servicio:</label><br>
-            <select id="servicio" name="servicio">
-                <option value="corte-clasico">Corte Clásico - S/.10</option>
-                <option value="corte-degradado">Corte Degradado - S/.30</option>
-                <option value="corte-barba">Corte y Barba - S/.35</option>
-            </select><br><br>
-            <button type="button" class="btn" id="btn-confirmar">Confirmar Cita</button>
-        </form>
+      <!-- Confirmación -->
+      <div class="confirmacion" id="confirmacion" hidden tabindex="-1">
+        <div class="confirmacion__sello" aria-hidden="true"><i class="fas fa-check"></i></div>
+        <h3>Reserva lista para enviar</h3>
+        <p id="conf-texto">Se abrió WhatsApp con tu reserva. Toca <strong>Enviar</strong> para que te confirmemos el turno.</p>
+        <div class="confirmacion__acciones">
+          <a class="btn btn--oro" id="conf-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Abrir WhatsApp otra vez</a>
+          <a class="btn btn--linea" id="conf-calendario" target="_blank" rel="noopener"><i class="far fa-calendar-plus"></i> Agregar a mi calendario</a>
+          <button type="button" class="btn btn--texto" id="conf-nueva">Hacer otra reserva</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCAL -->
+    <section class="local" id="local" aria-labelledby="local-titulo">
+      <div class="local__foto">
+        <img src="img/opt/local.jpg" alt="Fachada del stand de Maffia18 con el letrero dorado y los sillones" loading="lazy">
+      </div>
+      <div class="local__info">
+        <h2 id="local-titulo" class="titulo">El local</h2>
+        <dl class="datos">
+          <div>
+            <dt><i class="fas fa-location-dot"></i> Dirección</dt>
+            <dd>Av 10 de Junio, Local Stand D</dd>
+          </div>
+          <div>
+            <dt><i class="far fa-clock"></i> Horario</dt>
+            <dd>Lunes a domingo<br><strong>9:00 am – 8:00 pm</strong></dd>
+          </div>
+          <div>
+            <dt><i class="fas fa-phone"></i> Contacto</dt>
+            <dd><a href="tel:+5152346234">(51) 5234 6234</a><br><a href="https://wa.me/51993677504" target="_blank" rel="noopener">WhatsApp 993 677 504</a></dd>
+          </div>
+        </dl>
+        <a href="https://www.google.com/maps/search/?api=1&query=Av+10+de+Junio+Stand+D+Maffia18" class="btn btn--linea" target="_blank" rel="noopener">Cómo llegar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="local__mapa">
+        <iframe title="Mapa de Maffia18" src="https://www.google.com/maps?q=Av+10+de+Junio+Lima+Peru&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="img/logo.png" alt="Maffia18 Barber Shop" class="pie__logo" width="833" height="492" loading="lazy">
+    <div class="pie__redes">
+      <a href="https://www.instagram.com/maffia18_/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
     </div>
-</div>
+    <p>© <span id="anio">2026</span> Maffia18 BarberShop. Derechos reservados.</p>
+  </footer>
 
-<!-- Modal de Confirmación -->
-<div id="modal-confirmacion" class="modal">
-    <div class="modal-content">
-        <!-- Contenido del modal de confirmación -->
-        <center><img src="img/logo.png" alt="Logo Barbería" class="footer-logo">
-        <h2>Confirmación de Cita</h2>
-        <div class="image">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke-width="0" id="SVGRepo_bgCarrier"></g><g stroke-linejoin="round" stroke-linecap="round" id="SVGRepo_tracerCarrier"></g><g id="SVGRepo_iconCarrier"> <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" stroke="#000000" d="M20 7L9.00004 18L3.99994 13"></path> </g></svg>
-            </div> 
-        <p>¡Su cita ha sido confirmada!</p>
-        <button type="button" class="btn" id="btn-cerrar-confirmacion">Cerrar</button></center>
-    </div>
-</div>
+  <div class="aviso" id="aviso" role="status" aria-live="polite" hidden>
+    <span id="aviso-texto"></span>
+    <a href="#reservar">Ver turno</a>
+  </div>
 
+  <a href="https://wa.me/51993677504" class="wsp" id="wsp" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 
-<script>
-    //header
-    document.addEventListener('DOMContentLoaded', () => {
-  const hamburger = document.getElementById('hamburger');
-  const navList = document.querySelector('.nav-list');
-  const header = document.querySelector('.header');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  hamburger.addEventListener('click', () => {
-    navList.classList.toggle('show');
-    hamburger.classList.toggle('active');
-  });
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-      header.classList.add('scroll');
-    } else {
-      header.classList.remove('scroll');
-    }
-  });
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = link.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
-      
-      window.scrollTo({
-        top: targetSection.offsetTop - header.offsetHeight,
-        behavior: 'smooth'
-      });
-
-      if (navList.classList.contains('show')) {
-        navList.classList.remove('show');
-        hamburger.classList.remove('active');
-      }
-    });
-  });
-
-  // Animación de entrada para elementos del header
-  const headerElements = document.querySelectorAll('.header .container > *');
-  headerElements.forEach((element, index) => {
-    element.style.opacity = '0';
-    setTimeout(() => {
-      element.classList.add('fadeInDown');
-      element.style.opacity = '1';
-    }, 100 * index);
-  });
-});
-// Función para abrir el modal
-function openModal(modalId) {
-    var modal = document.getElementById(modalId);
-    modal.style.display = 'block';
-    modal.offsetHeight; // Forzar un reflow antes de añadir la clase 'show'
-    modal.classList.remove('hide');
-    modal.classList.add('show');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeModal(modalId) {
-    var modal = document.getElementById(modalId);
-    var modalContent = modal.querySelector('.modal-content');
-    
-    modalContent.classList.add('hide');
-    
-    modalContent.addEventListener('transitionend', function handler(event) {
-        if (event.propertyName === 'opacity' && !modalContent.classList.contains('show')) {
-            modal.style.opacity = 0;
-            modalContent.classList.remove('hide');
-            modalContent.removeEventListener('transitionend', handler);
-        }
-    });
-
-    modal.addEventListener('transitionend', function handler(event) {
-        if (event.propertyName === 'opacity' && !modal.classList.contains('show')) {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-            modal.removeEventListener('transitionend', handler);
-        }
-    });
-
-    setTimeout(function() {
-        modal.classList.remove('show');
-    }, 300); // Retrasar la eliminación de la clase 'show' para esperar a que el contenido termine su animación
-}
-
-// Configurar los modales al cargar el documento
-document.addEventListener('DOMContentLoaded', function() {
-    var modalAgendar = document.getElementById('modal-agendar');
-    var modalConfirmacion = document.getElementById('modal-confirmacion');
-    
-    // Asignar eventos para abrir el modal de agendar cita
-    document.querySelectorAll('.btn-agendar').forEach(function(button) {
-        button.addEventListener('click', function() {
-            openModal('modal-agendar');
-        });
-    });
-
-    // Asignar eventos para cerrar los modales
-    document.querySelectorAll('.close').forEach(function(closeButton) {
-        closeButton.addEventListener('click', function() {
-            closeModal('modal-agendar');
-            closeModal('modal-confirmacion');
-        });
-    });
-
-    // Cerrar modales al hacer clic fuera de ellos
-    window.addEventListener('click', function(event) {
-        if (event.target === modalAgendar) {
-            closeModal('modal-agendar');
-        }
-        if (event.target === modalConfirmacion) {
-            closeModal('modal-confirmacion');
-        }
-    });
-
-    // Cerrar modales al presionar la tecla Esc
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape') {
-            closeModal('modal-agendar');
-            closeModal('modal-confirmacion');
-        }
-    });
-
-    // Función para confirmar la cita
-    document.getElementById('btn-confirmar').addEventListener('click', function() {
-        var nombre = document.getElementById('nombre').value.trim();
-        var telefono = document.getElementById('telefono').value.trim();
-
-        if (nombre === '' || telefono === '') {
-            alert('Por favor complete todos los campos antes de confirmar la cita.');
-            return;
-        }
-
-        // Simulación de envío exitoso de datos y mostrar el modal de confirmación
-        setTimeout(function() {
-            closeModal('modal-agendar'); // Cerrar modal de agendar cita
-            openModal('modal-confirmacion'); // Mostrar modal de confirmación
-        }, 500); // Ajusta el tiempo según sea necesario
-    });
-
-    // Cerrar el modal de confirmación al hacer clic en el botón "OK"
-    document.getElementById('btn-ok').addEventListener('click', function() {
-        closeModal('modal-confirmacion');
-    });
-});
-
-    </script>
-    
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
-    </script>
+  <script src="script.js"></script>
 </body>
 </html>
